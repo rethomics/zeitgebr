@@ -1,7 +1,7 @@
 Package: zeitgebr
 Title: Analysis of Circadian Behaviours
-Date: 2025-04-21
-Version: 0.3.6
+Date: 2026-12-08
+Version: 0.3.7
 Authors@R: c(
     person("Quentin", "Geissmann", role = c("aut", "cre"), email = "qgeissmann@gmail.com"),
     person("Luis", "Garcia", role = c("aut"), email = "luis.garcia@uni-muenster.de")
@@ -23,12 +23,11 @@ Suggests:
     covr,
     knitr,
     ggetho, 
-    damr,
-    xsp
+    damr
 License: GPL-3
 Encoding: UTF-8
 LazyData: true
 URL: https://github.com/rethomics/zeitgebr
 BugReports: https://github.com/rethomics/zeitgebr/issues
-RoxygenNote: 7.3.2
 Roxygen: list(markdown = TRUE)
+Config/roxygen2/version: 8.1.1

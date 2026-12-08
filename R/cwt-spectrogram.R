@@ -48,7 +48,7 @@ cwt_spectrogram <- function(x,
   out <- ridge_period_dt[out, on=c("t")]
   out[,  ridge := ridge & as.integer(!is.na(period_at_ridge) & period_at_ridge == period)]
   out[, period_at_ridge := NULL]
-  out[, ridge :=  ifelse(period == min(period), F, ridge)]
+  out[, ridge :=  ifelse(period == min(period), FALSE, ridge)]
 }
 
 

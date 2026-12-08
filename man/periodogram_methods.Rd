@@ -11,22 +11,44 @@
 \alias{ls_periodogram}
 \title{Methods For Computing Periodograms}
 \usage{
-ac_periodogram(x, period_range = c(hours(16), hours(32)),
-  sampling_rate = 1/mins(1), alpha = 0.05)
+ac_periodogram(
+  x,
+  period_range = c(hours(16), hours(32)),
+  sampling_rate = 1/mins(1),
+  alpha = 0.05
+)
 
-chi_sq_periodogram(x, period_range = c(hours(16), hours(32)),
-  sampling_rate = 1/mins(1), alpha = 0.05,
-  time_resolution = hours(0.1))
+chi_sq_periodogram(
+  x,
+  period_range = c(hours(16), hours(32)),
+  sampling_rate = 1/mins(1),
+  alpha = 0.05,
+  time_resolution = hours(0.1)
+)
 
-cwt_periodogram(x, period_range = c(hours(16), hours(32)),
-  sampling_rate = 1/mins(1), alpha = 0.05, resolution = 1/512,
-  n_sim = 10)
+cwt_periodogram(
+  x,
+  period_range = c(hours(16), hours(32)),
+  sampling_rate = 1/mins(1),
+  alpha = 0.05,
+  resolution = 1/512,
+  n_sim = 10
+)
 
-fourier_periodogram(x, period_range = c(hours(16), hours(32)),
-  sampling_rate = 1/mins(1), alpha = 0.05)
+fourier_periodogram(
+  x,
+  period_range = c(hours(16), hours(32)),
+  sampling_rate = 1/mins(1),
+  alpha = 0.05
+)
 
-ls_periodogram(x, period_range = c(hours(16), hours(32)),
-  sampling_rate = 1/mins(1), alpha = 0.05, oversampling = 8)
+ls_periodogram(
+  x,
+  period_range = c(hours(16), hours(32)),
+  sampling_rate = 1/mins(1),
+  alpha = 0.05,
+  oversampling = 8
+)
 }
 \arguments{
 \item{x}{numeric vector}
@@ -46,7 +68,7 @@ ls_periodogram(x, period_range = c(hours(16), hours(32)),
 \item{oversampling}{the oversampling factor (see \link[lomb:lsp]{lomb::lsp})}
 }
 \value{
-a \link{data.table} with the columns:
+a \link[data.table:data.table]{data.table::data.table} with the columns:
 \itemize{
 \item \code{period} -- the period (in s)
 \item \code{power} -- the power (or equivalent) for a given period
@@ -65,7 +87,7 @@ These functions provides a series of methods to assess periodicity of circadian 
 \seealso{
 \itemize{
 \item \link[lomb:lsp]{lomb::lsp}  -- the orginal function for \code{ls_periodogram}
-\item \link[xsp:chiSqPeriodogram]{xsp::chiSqPeriodogram} -- code modified from
+\item \code{xsp::chiSqPeriodogram()} (from the now-archived \code{xsp} package) -- the original code of \code{chi_sq_periodogram}
 \item \link[stats:acf]{stats::acf} -- the orginal function for \code{ac_periodogram}
 \item \link[WaveletComp:analyze.wavelet]{WaveletComp::analyze.wavelet} -- the orginal function for \code{cwt_periodogram}
 }

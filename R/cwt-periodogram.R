@@ -26,8 +26,8 @@ cwt_periodogram <- function(x,
                                      dt = 1,
                                      lowerPeriod = 2 ^ lower_period,
                                      upperPeriod = 2 ^ upper_period,
-                                     make.pval = ifelse(n_sim >1,T,F),
-                                     verbose = F,
+                                     make.pval = n_sim > 1,
+                                     verbose = FALSE,
                                      n.sim = n_sim,
                                      method = "shuffle"
   )

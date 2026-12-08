@@ -55,7 +55,7 @@ test_that("periodrogram runs when the is not named `id`", {
   dams_sample2[id == "2017-01-16 08:00:00|dams_sample.txt|01"]
 
   setnames(dams_sample2, 'id', 'ID')
-  m <- dams_sample2[meta=T]
+  m <- dams_sample2[meta = TRUE]
   setnames(m, 'id', 'ID')
   dams_sample2 <- behavr(dams_sample2, m)
 

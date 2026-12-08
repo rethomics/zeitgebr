@@ -8,7 +8,7 @@ ac_periodogram <- function(x,
   signif_threshold = period = power = p_value = NULL
   max_lag <- period_range[2] * sampling_rate
   min_lag <- period_range[1] * sampling_rate
-  res <- acf(x, lag.max = max_lag, plot = F)
+  res <- acf(x, lag.max = max_lag, plot = FALSE)
   clim <-  qnorm((1 -alpha))/sqrt(res$n.used)
 
 

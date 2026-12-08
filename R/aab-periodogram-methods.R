@@ -12,7 +12,7 @@
 #' * `signif_threshold` -- the significance threshold of the power (at alpha)
 #' @seealso
 #' * [lomb::lsp]  -- the orginal function for `ls_periodogram`
-#' * [xsp::chiSqPeriodogram] -- code modified from
+#' * `xsp::chiSqPeriodogram()` (from the now-archived `xsp` package) -- the original code of `chi_sq_periodogram`
 #' * [stats::acf] -- the orginal function for `ac_periodogram`
 #' * [WaveletComp::analyze.wavelet] -- the orginal function for `cwt_periodogram`
 #' @references

@@ -10,14 +10,18 @@ export(ls_periodogram)
 export(periodogram)
 export(spectrogram)
 import(behavr)
-importFrom(data.table,"%between%")
-importFrom(data.table,":=")
-importFrom(stats,"acf")
-importFrom(stats,"approx")
-importFrom(stats,"na.omit")
-importFrom(stats,"pchisq")
-importFrom(stats,"pnorm")
-importFrom(stats,"power")
-importFrom(stats,"qchisq")
-importFrom(stats,"qnorm")
-importFrom(stats,"spec.pgram")
+importFrom(data.table,
+  "%between%",
+  ":="
+)
+importFrom(stats,
+  acf,
+  approx,
+  na.omit,
+  pchisq,
+  pnorm,
+  power,
+  qchisq,
+  qnorm,
+  spec.pgram
+)

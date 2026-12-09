@@ -24,7 +24,6 @@ ls_periodogram <- function(x,
                                 power = lsp_results$power,
                                 p_value = p_values,
                                 signif_threshold = lsp_results$sig.level)
-  out[power == lsp_results$peak]
   out
 }
 

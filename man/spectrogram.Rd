@@ -60,7 +60,7 @@ ggspectro(spect_dt) +
 }
 \references{
 \itemize{
-\item \href{https://rethomics.github.io/ggetho.html#spectrograms}{spectrogram tutorial} -- the relevant rehtomics tutorial
+\item \href{https://rethomics.github.io/ggetho.html#spectrograms}{spectrogram tutorial} -- the relevant rethomics tutorial
 }
 }
 \seealso{

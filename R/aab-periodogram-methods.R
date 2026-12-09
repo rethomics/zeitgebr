@@ -11,12 +11,12 @@
 #' * `p_value` -- the significance of the power
 #' * `signif_threshold` -- the significance threshold of the power (at alpha)
 #' @seealso
-#' * [lomb::lsp]  -- the orginal function for `ls_periodogram`
+#' * [lomb::lsp]  -- the original function for `ls_periodogram`
 #' * `xsp::chiSqPeriodogram()` (from the now-archived `xsp` package) -- the original code of `chi_sq_periodogram`
-#' * [stats::acf] -- the orginal function for `ac_periodogram`
-#' * [WaveletComp::analyze.wavelet] -- the orginal function for `cwt_periodogram`
+#' * [stats::acf] -- the original function for `ac_periodogram`
+#' * [WaveletComp::analyze.wavelet] -- the original function for `cwt_periodogram`
 #' @references
-#' * [zeitgebr tutorial](https://rethomics.github.io/zeitgebr.html) -- the relevant rehtomics tutorial
+#' * [zeitgebr tutorial](https://rethomics.github.io/zeitgebr.html) -- the relevant rethomics tutorial
 #' @name periodogram_methods
 NULL
 

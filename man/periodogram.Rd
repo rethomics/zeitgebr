@@ -57,7 +57,7 @@ ggperio(pdt, aes(colour=period_group)) + stat_pop_etho()
 }
 \references{
 \itemize{
-\item \href{https://rethomics.github.io/zeitgebr.html}{zeitgebr tutorial} -- the relevant rehtomics tutorial
+\item \href{https://rethomics.github.io/zeitgebr.html}{zeitgebr tutorial} -- the relevant rethomics tutorial
 }
 }
 \seealso{

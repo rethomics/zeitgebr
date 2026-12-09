@@ -33,7 +33,7 @@
 #' * [find_peaks] -- to find peaks in the periodogram
 #' * [ggetho::ggperio] -- to plot periodograms
 #' @references
-#' * [zeitgebr tutorial](https://rethomics.github.io/zeitgebr.html) -- the relevant rehtomics tutorial
+#' * [zeitgebr tutorial](https://rethomics.github.io/zeitgebr.html) -- the relevant rethomics tutorial
 #' @export
 
 
@@ -46,7 +46,7 @@ periodogram <- function(var,
                         FUN = chi_sq_periodogram,
                         ...){
 
-  n_val = var__ = key = . = .N = NULL
+  var__ = key = NULL
 
   var_of_interest <- deparse(substitute(var))
   regular_data <- resample(data, var_of_interest, resample_rate)
@@ -56,18 +56,7 @@ periodogram <- function(var,
 
   data.table::setnames(regular_data, var_of_interest, "var__")
 
-  reg_data_nval <- regular_data[, .(n_val = length(unique(var__))),
-                                by = c(key)]
-
-  invalid <- reg_data_nval[n_val < 2][[key]]
-
-
-  if(length(invalid) > 0)
-    warning(sprintf("Removing individuals that have only one unique value for `val`:\n%s",
-                    paste(invalid, sep="\n")))
-
-
-  regular_data <- regular_data[!(key %in% invalid)]
+  regular_data <- remove_constant_individuals(regular_data, key)
   regular_data[, FUN(var__,
                      period_range = period_range,
                      sampling_rate = resample_rate,
@@ -93,5 +82,24 @@ resample <- function(data, var_of_interest, resample_rate){
     out
   }
   regular_data <- regular_data[, f(.SD), by=c(data.table::key(regular_data))]
+  regular_data
+}
+
+#' Drop individuals whose (resampled) variable has a single unique value
+#'
+#' Such individuals have no variance, so periodogram/spectrogram methods
+#' cannot be computed for them.
+#' @noRd
+remove_constant_individuals <- function(regular_data, key){
+  n_val = var__ = . = NULL
+  reg_data_nval <- regular_data[, .(n_val = data.table::uniqueN(var__)), by = c(key)]
+  invalid <- reg_data_nval[n_val < 2]
+  if(nrow(invalid) > 0){
+    ids <- do.call(paste, c(as.list(invalid[, key, with = FALSE]), sep = "|"))
+    warning(sprintf("Removing individuals that have only one unique value for `var`:\n%s",
+                    paste(ids, collapse = "\n")),
+            call. = FALSE)
+    regular_data <- regular_data[!invalid, on = key]
+  }
   regular_data
 }

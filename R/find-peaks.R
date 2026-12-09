@@ -20,7 +20,7 @@
 #' * [periodogram] -- to generate a periodogram in a first place
 #' * [ggetho::geom_peak] -- a layer to show peaks on a periodogram
 #' @references
-#' * [zeitgebr tutorial](https://rethomics.github.io/zeitgebr.html) -- the relevant rehtomics tutorial
+#' * [zeitgebr tutorial](https://rethomics.github.io/zeitgebr.html) -- the relevant rethomics tutorial
 #' @export
 find_peaks <-  function(data, n_peaks=3){
   .SD =  peak = NULL

@@ -1,1 +1,49 @@
-z_template_package/README.Rmd
+```{r, echo=FALSE}
+pkg_name <- desc::desc_get_field("Package","DESCRIPTION")
+pkg_name_code <- sprintf('`%s`',pkg_name)
+
+gha = list()
+gha$img <- sprintf('https://github.com/rethomics/%s/actions/workflows/R-CMD-check.yaml/badge.svg',pkg_name)
+gha$url <- sprintf('https://github.com/rethomics/%s/actions/workflows/R-CMD-check.yaml',pkg_name)
+gha$badge <- sprintf("[![R-CMD-check](%s)](%s)", gha$img,gha$url)
+
+cran = list()
+cran$img <- sprintf('https://www.r-pkg.org/badges/version/%s',pkg_name)
+cran$url <- sprintf('https://cran.r-project.org/package=%s',pkg_name)
+cran$badge <- sprintf("[![CRAN](%s)](%s)", cran$img,cran$url)
+
+
+cran_log = list()
+cran_log$img <- sprintf('https://cranlogs.r-pkg.org/badges/%s',pkg_name)
+cran_log$url <- sprintf('https://www.rdocumentation.org/packages/%s',pkg_name)
+cran_log$badge <- sprintf("[![CRAN log](%s)](%s)", cran_log$img,cran_log$url)
+
+all_badges <- list(gha,cran,cran_log)
+
+all_badges <-paste(sapply(all_badges, function(l)l$badge), collapse = "")
+tutorial_url <- sprintf("https://rethomics.github.io/%s.html", pkg_name)
+```
+
+
+# `r pkg_name_code``r all_badges`
+
+`r pkg_name_code` is part of the [rethomics framework](https://rethomics.github.io/).
+This README is a short explanation of the basics of `r pkg_name_code`.
+A comprehensive tutorial is available on the [rethomics webpage](`r tutorial_url`).
+The function reference manual is available from the [CRAN page](`r sprintf("https://CRAN.R-project.org/package=%s", pkg_name)`).
+
+
+## Installation
+
+From CRAN:
+
+```r
+install.packages("`r pkg_name`")
+```
+
+Development version, from GitHub:
+
+```r
+# install.packages("remotes")
+remotes::install_github("rethomics/`r pkg_name`")
+```

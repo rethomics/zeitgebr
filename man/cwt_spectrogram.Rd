@@ -22,7 +22,7 @@ cwt_spectrogram(
 \item{resolution}{the period resolution of the CWT (i.e. the number of suboctaves)}
 
 \item{summary_time_window}{the sampling period after post-processing.
-Values of power are avegraged over this time window, for each period.}
+Values of power are averaged over this time window, for each period.}
 }
 \description{
 A port of Continuous Wavelet transform to \code{rethomics}.
@@ -30,7 +30,7 @@ This function is intended to be used as an argument in the \link{spectrogram} wr
 }
 \seealso{
 \itemize{
-\item \link{spectrogram} -- to apply this fucntion to all indivvidual, with some preprocessing.
-\item \link[WaveletComp:analyze.wavelet]{WaveletComp::analyze.wavelet} -- the orginal function for \code{cwt_spectrogram}
+\item \link{spectrogram} -- to apply this function to all individuals, with some preprocessing.
+\item \link[WaveletComp:analyze.wavelet]{WaveletComp::analyze.wavelet} -- the original function for \code{cwt_spectrogram}
 }
 }

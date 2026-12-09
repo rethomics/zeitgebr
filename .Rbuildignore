@@ -1,1 +1,12 @@
-z_template_package/.Rbuildignore
+^z_template_package$
+^raw_data$
+^.*\.Rproj$
+^\.Rproj\.user$
+^README\.Rmd$
+^README-.*\.png$
+^Makefile$
+^cran-comments\.md$
+^revdep$
+^.*\.tar\.gz$
+^.*\.pdf$
+^\.github$

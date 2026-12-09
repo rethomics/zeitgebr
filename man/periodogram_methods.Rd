@@ -81,14 +81,14 @@ These functions provides a series of methods to assess periodicity of circadian 
 }
 \references{
 \itemize{
-\item \href{https://rethomics.github.io/zeitgebr.html}{zeitgebr tutorial} -- the relevant rehtomics tutorial
+\item \href{https://rethomics.github.io/zeitgebr.html}{zeitgebr tutorial} -- the relevant rethomics tutorial
 }
 }
 \seealso{
 \itemize{
-\item \link[lomb:lsp]{lomb::lsp}  -- the orginal function for \code{ls_periodogram}
+\item \link[lomb:lsp]{lomb::lsp}  -- the original function for \code{ls_periodogram}
 \item \code{xsp::chiSqPeriodogram()} (from the now-archived \code{xsp} package) -- the original code of \code{chi_sq_periodogram}
-\item \link[stats:acf]{stats::acf} -- the orginal function for \code{ac_periodogram}
-\item \link[WaveletComp:analyze.wavelet]{WaveletComp::analyze.wavelet} -- the orginal function for \code{cwt_periodogram}
+\item \link[stats:acf]{stats::acf} -- the original function for \code{ac_periodogram}
+\item \link[WaveletComp:analyze.wavelet]{WaveletComp::analyze.wavelet} -- the original function for \code{cwt_periodogram}
 }
 }

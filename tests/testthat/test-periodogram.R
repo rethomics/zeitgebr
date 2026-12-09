@@ -1,35 +1,30 @@
 context("periodogram")
 
-test_that("periodrogram works in normal conditions", {
+test_that("periodogram works in normal conditions", {
   data(dams_sample)
+  n_ids <- uniqueN(dams_sample[, id])
+  expected_cols <- c("id", "period", "power", "p_value", "signif_threshold")
 
-  pdt <- periodogram(activity, dams_sample, FUN=ac_periodogram)
-  pdt <- rejoin(pdt)
+  methods <- list(ac = ac_periodogram,
+                  ls = ls_periodogram,
+                  chi_sq = chi_sq_periodogram,
+                  fourier = fourier_periodogram)
 
-
-  pdt <- periodogram(activity, dams_sample, FUN=ls_periodogram, oversampling = 4)
-  pdt[power > signif_threshold, max(p_value)]
-  pdt[power < signif_threshold]
-  pdt <- rejoin(pdt)
-
- # ggplot2::ggplot(pdt, ggplot2::aes(y=power, x=period, colour = period_group, group=id)) + ggplot2::geom_line()
-
-  #expect_equal(pdt[,mean(power),by=period_group][,V1], c(38.68601,23.71387,49.16648), tolerance=1e-5)
-
-  pdt <- periodogram(activity, dams_sample, FUN=chi_sq_periodogram)
-  pdt <- rejoin(pdt)
-  # expect_equal(pdt[,mean(power),by=period_group][,V1], c(1386.653,1332.233,1367.157), tolerance=1e-3)
-#  ggplot2::ggplot(pdt, ggplot2::aes(y=power, x=period, colour = period_group, group=id)) + ggplot2::geom_line()
-
-
-  pdt <- periodogram(activity, dams_sample, FUN=fourier_periodogram)
-  pdt <- rejoin(pdt)
-  #expect_equal(pdt[,mean(power),by=period_group][,V1], c(177.92472,56.70639,287.12976), tolerance=1e-5)
-
+  for (m in names(methods)) {
+    pdt <- periodogram(activity, dams_sample, FUN = methods[[m]])
+    expect_s3_class(pdt, "behavr")
+    expect_true(all(expected_cols %in% names(pdt)), info = m)
+    expect_equal(uniqueN(pdt[, id]), n_ids, info = m)
+    expect_true(all(pdt[, period] >= hours(16) - hours(0.5) &
+                    pdt[, period] <= hours(32) + hours(0.5)), info = m)
+    expect_false(anyNA(pdt[, power]), info = m)
+    # rejoin with metadata still works
+    expect_true("period_group" %in% names(rejoin(pdt)), info = m)
+  }
 })
 
 
-test_that("periodrogram warns when id have no data", {
+test_that("periodogram warns when id have no data", {
   data(dams_sample)
 
   dams_sample2 <- copy(dams_sample)
@@ -48,7 +43,7 @@ test_that("periodrogram warns when id have no data", {
 
 
 # https://github.com/rethomics/ggetho/issues/32
-test_that("periodrogram runs when the is not named `id`", {
+test_that("periodogram runs when the is not named `id`", {
   data(dams_sample)
   dams_sample2 <- copy(dams_sample)
   dams_sample2[id == "2017-01-16 08:00:00|dams_sample.txt|01", activity := 1]
@@ -68,3 +63,42 @@ test_that("periodrogram runs when the is not named `id`", {
     "2017-01-16 08:00:00\\|dams_sample\\.txt\\|01")
 })
 
+
+
+test_that("periodogram removes constant individuals from the output", {
+  data(dams_sample)
+  bad <- c("2017-01-16 08:00:00|dams_sample.txt|01",
+           "2017-01-16 08:00:00|dams_sample.txt|02")
+  dams_sample2 <- copy(dams_sample)
+  dams_sample2[id %in% bad, activity := 1]
+
+  w <- NULL
+  pdt <- withCallingHandlers(
+    periodogram(activity, dams_sample2, FUN = chi_sq_periodogram),
+    warning = function(cnd){w <<- conditionMessage(cnd); invokeRestart("muffleWarning")})
+  # one warning listing each removed individual on its own line
+  expect_match(w, paste(gsub("([.|])", "\\\\\\1", bad), collapse = "\n"))
+  expect_false(any(pdt[, unique(id)] %in% bad))
+  expect_equal(uniqueN(pdt[, id]), uniqueN(dams_sample[, id]) - 2)
+  expect_false(anyNA(pdt[, power]))
+})
+
+
+test_that("spectrogram removes constant individuals and keeps time origins", {
+  data(dams_sample)
+  ids <- dams_sample[, unique(id)][1:3]
+  dams_sample2 <- dams_sample[id %in% ids]
+  dams_sample2[id == ids[1], activity := 1]
+  # shift one individual so time origins differ between individuals
+  dams_sample2[id == ids[3], t := t + hours(5)]
+
+  expect_warning(
+    spect <- spectrogram(activity, dams_sample2),
+    "only one unique value")
+  expect_setequal(spect[, unique(id)], ids[2:3])
+  t0 <- as.data.table(dams_sample2)[, .(t0_data = min(t)), by = id]
+  spect_t0 <- as.data.table(spect)[, .(t0_spect = min(t)), by = id]
+  both <- merge(spect_t0, t0, by = "id")
+  # each individual's spectrogram starts where its own data start
+  expect_equal(both[, t0_spect - t0_data], c(0, 0), tolerance = hours(1))
+})
